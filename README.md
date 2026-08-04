@@ -107,7 +107,7 @@ doesn't expose a stable id at `idPath`, the record falls back to a random id
 — which means re-ingestion would duplicate that record. This is a known gap
 for id-less sources (flagged below, not hidden).
 
-## Tradeoffs and assumptions (given ~2 days / this cut given ~2 hours)
+## Tradeoffs and assumptions (given the assignment timeline)
 
 - **GET only.** Most public data APIs are read-only for ingestion purposes;
   POST/webhook-based sources aren't handled.
