@@ -1,0 +1,56 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    # File-based H2 by default so IntelliJ's Run button works with zero setup
+    # (no Docker/Postgres needed). Set SPRING_PROFILES_ACTIVE=postgres and the
+    # DB_* env vars to use real Postgres instead (see docker-compose.yml).
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:file:./data/ingestion;AUTO_SERVER=TRUE}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.h2.Driver}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    database-platform: ${SPRING_JPA_DIALECT:org.hibernate.dialect.H2Dialect}
+    hibernate:
+      # 'update' is fine for a 2-day exercise; a real deployment would use
+      # versioned Flyway/Liquibase migrations instead.
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+
+logging:
+  level:
+    com.example.ingestion: INFO
+
+# ---------------------------------------------------------------------------
+# Two structurally different demo sources. Adding a third source (Amazon,
+# Walmart, an open-data portal, ...) means adding another block here - no
+# Java changes.
+# ---------------------------------------------------------------------------
+ingestion:
+  sources:
+
+    # No auth, no pagination, response body is a bare JSON array.
+    fakestore:
+      baseUrl: "https://fakestoreapi.com/products"
+      authType: NONE
+      paginationType: NONE
+      dataPath: "$"
+      idPath: "$.id"
+
+    # Optional Bearer token auth (works unauthenticated too, at GitHub's
+    # public rate limit), pagination via the HTTP Link header rather than a
+    # field in the response body.
+    github-issues:
+      baseUrl: "https://api.github.com/repos/spring-projects/spring-boot/issues"
+      authType: BEARER
+      authValueEnv: "GITHUB_TOKEN"
+      paginationType: LINK_HEADER
+      pageSizeParam: "per_page"
+      pageSize: 30
+      maxPages: 3
+      dataPath: "$"
+      idPath: "$.id"
