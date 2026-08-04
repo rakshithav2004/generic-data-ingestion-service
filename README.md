@@ -22,13 +22,13 @@ curl -X POST http://localhost:8080/api/ingest/github-issues
 
 **List configured sources:**
 ```bash
-curl http://localhost:8080/api/sources
+curl http://localhost:8080/api/ingest/sources
 ```
 
 **Inspect what was stored:**
 ```bash
-curl http://localhost:8080/api/records/fakestore
-curl http://localhost:8080/api/records/github-issues
+curl http://localhost:8080/api/ingest/records/fakestore
+curl http://localhost:8080/api/ingest/records/github-issues
 ```
 
 Run again — records with the same external id are updated in place rather
