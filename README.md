@@ -162,3 +162,17 @@ reviewed and adjusted the auth/pagination code by hand rather than taking
 it as-is — in particular, the GitHub `Bearer` auth handling needed a guard
 so that an unset `GITHUB_TOKEN` results in a fully unauthenticated request
 rather than a broken `Authorization: Bearer null` header.
+
+## 👩‍💻 Author
+
+**Rakshitha Bai V**
+Software Engineer | Java • Spring Boot • REST APIs • Microservices
+
+If you found this project useful or interesting, feel free to explore the repository and connect with me.
+
+---
+
+## 🙏 Thank You
+
+Thank you for visiting this project!
+I appreciate your time and interest in exploring the **Generic Data Ingestion Service**.
